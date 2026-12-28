@@ -1,14 +1,15 @@
 import json, re, subprocess, sys
 import numpy as np, soundfile as sf
 from piper_tts import PiperVoice
-# Aufruf: python3 build.py folge.json <Modellordner> <Ausgabe.mp3> <Meta.json>
+# Aufruf: python3 tools/vertonen.py folge.json <Modellordner> <Ausgabe.mp3> <Meta.json>
 src, m, mp3, meta = sys.argv[1:5]
 F = json.load(open(src))
 SAY = {"METR":"Meter", "JFrog":"Dschäi-Frogg", "Anthropic":"Änthroppik", "Claude":"Klohd", "ChatGPT":"Tschätt G P T",
  "Wellhub":"Well-Habb", "Indeed":"Indiid", "OECD":"O-E-C-D", "MIT":"Emm-Ei-Ti", "USA":"U-S-A", "US-":"U-S-", "Research":"Rissörtsch",
- "Nature":"Neetscher", "Junioren":"Junjoren", "Opus 5.6":"Opus fünf Punkt sechs", "Sonnet 5.6":"Sonnet fünf Punkt sechs", "Gemini":"Dschemmini", "Cookies":"Kuckies", "Updates":"Apdeets", "Google":"Guhgel"}
+ "Nature":"Neetscher", "Junioren":"Junjoren", "Gemini":"Dschemmini", "Cookies":"Kuckies", "Updates":"Apdeets", "Google":"Guhgel"}
 def say(t):
     t = re.sub(r"(?<=\d)'(?=\d)", "", t)
+    t = re.sub(r"(?<=[A-Za-z] )(\d)\.(\d)(?!\d)", r"\1 Punkt \2", t)
     for k in sorted(SAY, key=len, reverse=True):
         t = re.sub(r"(?<![A-Za-zÄÖÜäöü])" + re.escape(k) + ("" if k.endswith("-") else r"(?![A-Za-zÄÖÜäöü])"), SAY[k], t)
     return t
