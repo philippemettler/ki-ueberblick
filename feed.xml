@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>KI-Überblick</title><link>https://philippemettler.github.io/ki-ueberblick/</link><language>de-ch</language><atom:link href="https://philippemettler.github.io/ki-ueberblick/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Die KI-Woche in rund zehn Minuten, mit Einordnung und Leseempfehlung. Schwerpunkt Schweiz und Europa. Text und Stimme sind mit KI erzeugt.</description>
+<itunes:author>KI-Überblick</itunes:author><itunes:image href="https://philippemettler.github.io/ki-ueberblick/cover.png"/><itunes:category text="Technology"/><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
+<item><title>Angreifer, die nicht schlafen, und ein Prüfbericht mit Folgen</title><description>Woche vom 21. bis 28. Dezember 2026. Text von Claude, einer KI von Anthropic, gelesen von einer künstlichen Stimme.
+
+0:00 Einstieg
+0:49 Schweiz: Angriffe mit KI-Agenten (Lesen): https://www.bacs.admin.ch/de/26-bedrohung-festtage-de
+2:34 Wer kontrolliert die KI-Agenten? (Lesen): https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/
+4:11 Gefälschte Erweiterungen für KI-Agenten (Lesen): https://www.swissai.ch/news
+5:11 Der Berufseinstieg wird schwieriger (Lesen): https://www.thestar.com.my/tech/tech-news/2026/12/26/is-ai-affecting-the-job-market-more-evidence-points-to-yes
+6:41 Klare Regeln entlasten (Überfliegen): https://www.datenschutzticker.de/2026/12/studie-wie-veraendert-ki-die-work-life-balance-und-resilienz-von-beschaeftigten/
+8:04 Für zu Hause: Codewort und Lernen mit KI (Hören reicht): https://www.netz-trends.de/schockanruf-ki-stimme-codewort-dezember-2026/
+9:03 Kurz notiert (Hören reicht): https://www.swissai.ch/news
+10:02 Fazit und Leseliste</description>
+<pubDate>Mon, 28 Dec 2026 06:00:00 +0100</pubDate><guid isPermaLink="false">podcast-2026-12-28.mp3</guid><link>https://philippemettler.github.io/ki-ueberblick/</link><itunes:duration>645</itunes:duration><itunes:explicit>false</itunes:explicit>
+<enclosure url="https://philippemettler.github.io/ki-ueberblick/podcast-2026-12-28.mp3" length="5157983" type="audio/mpeg"/></item>
+</channel></rss>

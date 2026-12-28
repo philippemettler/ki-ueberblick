@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Überblick</title>
+<meta name="description" content="KI-Meldungen der Woche mit Einordnung und Podcast, Schwerpunkt Schweiz und Europa.">
+<meta name="theme-color" content="#0c0d0e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="KI-Überblick" href="feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#f0f1f3);--mut:light-dark(#4c5056,#a9adb4);--card:light-dark(#fff,#1f2124);--line:light-dark(#c6c9ce,#383b40);--or:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;padding-block:16px}
+.top b{font-size:20px;font-weight:600;letter-spacing:-.02em}.top span{font-size:14px}
+.lead{background:#0c0d0e;color:#f4f5f6}
+.lead .w{display:grid;gap:36px;padding-block:clamp(32px,6vw,68px)}
+.lead h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05}
+.lead p{margin-top:18px;max-width:60ch}.lead .n{font-size:14px;color:#b4b8be}
+.ch h2{font-size:16px;letter-spacing:0;line-height:1.4;color:#d5d8dc;margin-bottom:14px}
+.bar{margin-top:12px}.bar i{display:flex;align-items:center;justify-content:flex-end;height:clamp(52px,8vw,76px);background:#5b5f66;font:500 clamp(28px,4vw,40px)/1 Geist,sans-serif;padding-inline:12px}
+.bar:last-child i{background:var(--or);color:#0c0d0e}.bar small{font-size:14px;color:#d5d8dc}
+@media(min-width:900px){.lead .w.two{grid-template-columns:1.1fr 1fr;align-items:center;gap:64px}}
+</style>
+<header class="w top"><b>KI-Überblick</b><span class="mut" id="stand">Meldungen werden geladen …</span></header>
+<main>
+<section class="lead"><div class="w" id="lead"></div></section>
+
+<style>
+.pod{background:var(--or);color:#0c0d0e}.pod .w{padding-block:36px;display:grid;gap:24px}
+.pod h2{max-width:22ch}.pod p{margin-top:10px;overflow-wrap:anywhere}.pod audio{width:100%;margin-top:18px;display:block}
+.pod button,.pod select,.pod .row a{min-height:44px;border:1px solid #0c0d0e;background:none;border-radius:4px;padding:0 14px;cursor:pointer;font-size:16px;color:#0c0d0e}
+.pod .row a{display:inline-flex;align-items:center;text-decoration:none}.pod .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pod ol{list-style:none;margin:0;padding:0}
+.pod li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid #0c0d0e;padding-block:4px}
+.pod li button{border:0;text-align:left;padding:4px 0;line-height:1.3;display:flex;gap:12px;align-items:center}.pod li span{font-variant-numeric:tabular-nums;flex:none;width:3em}
+.pod li a{padding-block:10px;font-weight:600}.pod li[aria-current=true] button{font-weight:600}
+.pod details{border-top:1px solid #0c0d0e;padding-top:12px}.pod summary{cursor:pointer;min-height:36px;font-weight:500}.pod details h3{font-size:19px;margin-top:20px}.pod details p{max-width:70ch}
+.pod :focus-visible{outline-color:#0c0d0e}
+@media(min-width:900px){.pod .w{grid-template-columns:1fr 1fr;gap:28px 64px}.pod details{grid-column:1/-1}}
+</style>
+<section class="pod" id="pod" hidden aria-label="Podcast"><div class="w">
+<div><h2 id="ptitel"></h2><p id="pinfo"></p><audio id="audio" controls preload="metadata"></audio>
+<div class="row"><a id="laden" download>Folge herunterladen</a><button id="abo">Podcast abonnieren</button><button id="tempo">Tempo 1×</button><button id="kopie">Text für NotebookLM kopieren</button><select id="folge" aria-label="Folge wählen" hidden></select></div><p id="pmsg" aria-live="polite"></p></div>
+<ol id="kap"></ol>
+<details><summary>Folge nachlesen</summary><div id="ptext"></div></details>
+</div></section>
+
+<style>
+.kurz{display:grid;gap:28px;padding-block:44px}.kurz h3{font-size:22px;margin:6px 0 8px}.kurz small{font-size:14px;color:var(--mut)}
+@media(min-width:760px){.kurz{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+</style>
+<section class="w kurz" id="kurz" aria-label="Das Wichtigste für dich"></section>
+
+<style>
+.news{padding-block:12px 56px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+.tools input,.tools select{height:46px;border:1px solid var(--line);background:var(--card);padding-inline:14px;border-radius:4px;font-size:16px}
+.tools input{flex:1 1 220px}.tools select{flex:1 1 160px;max-width:100%}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin-inline:-4px}
+.cats button,.more{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;border-radius:4px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:14px;margin-top:8px}
+@media(min-width:820px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article{background:var(--card);padding:20px;border-radius:4px;display:flex;flex-direction:column;gap:10px}
+article h3{font-size:21px;line-height:1.2}.meta{font-size:14px;color:var(--mut)}
+.ein{border-top:1px solid var(--line);padding-top:10px;font-size:15px}.ein b{font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;font-size:15px}
+.foot a{padding-block:10px}.foot button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-size:14px}
+.foot button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#0c0d0e}
+.more{margin-top:18px;width:100%;background:var(--ink);color:var(--bg);font-weight:500}
+</style>
+<section class="w news">
+<h2>Meldungen</h2>
+<div class="tools"><input id="q" type="search" placeholder="Suchen, z. B. Schule oder AI Act" aria-label="Meldungen durchsuchen">
+<select id="fuer" aria-label="Zielgruppe"><option value="">Für alle</option><option value="team">Fürs Team</option><option value="firma">Fürs Unternehmen</option><option value="privat">Für mich privat</option></select>
+<select id="reg" aria-label="Region"><option value="">Alle Regionen</option><option>Schweiz</option><option>Europa</option><option>International</option></select></div>
+<div class="cats" id="cats" role="group" aria-label="Themen"></div>
+<p class="mut" id="zahl" aria-live="polite"></p>
+<div class="list" id="list"></div>
+<button class="more" id="more" hidden>Weitere Meldungen zeigen</button>
+</section>
+
+<style>
+.ag{background:#0c0d0e;color:#f4f5f6;padding-block:52px}.ag dl{margin:24px 0 0}
+.ag dl div{display:grid;gap:2px 24px;padding-block:14px;border-top:1px solid #3a3d42}
+.ag dt{font-weight:500;color:#ff7a3d}.ag dd{margin:0}
+@media(min-width:700px){.ag dl div{grid-template-columns:200px 1fr}}
+footer{padding-block:28px 48px;font-size:14px;color:var(--mut)}footer p{max-width:75ch}
+</style>
+<section class="ag"><div class="w"><h2>Was als Nächstes ansteht</h2><dl id="agenda"></dl></div></section>
+</main>
+<footer class="w"><p>Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Gemerkte Meldungen bleiben nur in diesem Browser gespeichert.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u)?esc(u):'#';
+const K={neu:'Neue Möglichkeiten',praxis:'Beispiele',politik:'Politik und Regeln',sicher:'Sicherheit',arbeit:'Arbeitsmarkt',kinder:'Kinder und Bildung',mensch:'Mensch und Gesellschaft',firma:'Unternehmen'};
+const F={team:'Team',firma:'Unternehmen',privat:'Privat'};
+const dat=d=>{const[y,m,t]=d.split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'})};
+let saved=[];try{saved=JSON.parse(localStorage.getItem('ki-gemerkt'))||[]}catch{}
+let st={};try{st=JSON.parse(sessionStorage.getItem('ki-filter'))||{}}catch{}
+let cat=st.cat||'',n=12,items=[];
+$('q').value=st.q||'';$('fuer').value=st.f||'';$('reg').value=st.r||'';
+
+const draw=()=>{
+  const q=$('q').value.trim().toLowerCase(),f=$('fuer').value,r=$('reg').value;
+  try{sessionStorage.setItem('ki-filter',JSON.stringify({cat,q:$('q').value,f,r}))}catch{}
+  const base=items.filter(i=>(!f||i.f.includes(f))&&(!r||i.r===r)&&(!q||[i.t,i.s,i.e,i.q].join(' ').toLowerCase().includes(q)));
+  const inCat=c=>base.filter(i=>!c||(c==='gemerkt'?saved.includes(i.id):i.k===c));
+  $('cats').innerHTML=[['','Alle'],...Object.entries(K),['gemerkt','Gemerkt']].map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l} ${inCat(k).length}</button>`).join('');
+  const hit=inCat(cat);
+  $('zahl').textContent=hit.length?`${hit.length} ${hit.length===1?'Meldung':'Meldungen'}, neueste zuerst`:cat==='gemerkt'&&!saved.length?'Noch nichts gemerkt. Tippe bei einer Meldung auf «Merken».':'Keine Meldung passt zu dieser Auswahl. Entferne einen Filter oder ändere den Suchbegriff.';
+  $('list').innerHTML=hit.slice(0,n).map(i=>`<article><p class="meta">${esc(K[i.k]||i.k)}, ${esc(i.r)}<br>${esc(dat(i.d))}</p><h3>${esc(i.t)}</h3><p>${esc(i.s)}</p><p class="ein"><b>Einordnung:</b> ${esc(i.e)}</p><p class="meta">Für: ${i.f.map(x=>esc(F[x]||x)).join(', ')}</p><div class="foot"><a href="${url(i.u)}" target="_blank" rel="noopener">${esc(i.q)}</a><button data-s="${esc(i.id)}" aria-pressed="${saved.includes(i.id)}">${saved.includes(i.id)?'Gemerkt':'Merken'}</button></div></article>`).join('');
+  $('more').hidden=hit.length<=n;
+};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('cats').scrollLeft;cat=b.dataset.c;n=12;draw();$('cats').scrollLeft=x;$('cats').querySelector(`[data-c="${cat}"]`).focus({preventScroll:true})};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.s;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('ki-gemerkt',JSON.stringify(saved))}catch{}draw();document.querySelector(`[data-s="${CSS.escape(id)}"]`)?.focus({preventScroll:true})};
+$('more').onclick=()=>{n+=12;draw()};
+for(const i of['q','fuer','reg'])$(i).addEventListener('input',()=>{n=12;draw()});
+
+let F_=[],ep=null;const au=$('audio'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const zeig=e=>{ep=e;$('ptitel').textContent=e.titel;$('pinfo').textContent=`Podcast zur Woche vom ${e.woche}, ${Math.round(e.dauer/60)} Minuten, mit künstlicher Stimme`;
+  au.src=e.audio;$('laden').href=e.audio;$('pmsg').textContent='';
+  let p=0;try{p=+localStorage.getItem('ki-pos-'+e.audio)||0}catch{}
+  if(p>5&&p<e.dauer-10)au.addEventListener('loadedmetadata',()=>{if(au.currentTime<1)au.currentTime=p},{once:true});
+  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:e.titel,artist:'KI-Überblick',album:'Woche vom '+e.woche});
+  $('kap').innerHTML=e.kapitel.map((k,i)=>`<li><button data-i="${i}"><span>${mm(k.start)}</span>${esc(k.titel)}</button>${k.urteil&&k.link?`<a href="${url(k.link)}" target="_blank" rel="noopener">${esc(k.urteil)}</a>`:''}</li>`).join('');
+  $('ptext').innerHTML=e.kapitel.map(k=>`<h3>${esc(k.titel)}</h3>${k.text.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')};
+$('kap').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const t=ep.kapitel[b.dataset.i].start;
+  const los=()=>{au.currentTime=t;au.play().catch(()=>{})};
+  if(au.readyState<1){au.addEventListener('loadedmetadata',los,{once:true});au.load()}else los();
+  setTimeout(async()=>{if(au.readyState&&Math.abs(au.currentTime-t)>20){try{const b=await(await fetch(ep.audio)).blob();au.src=URL.createObjectURL(b);au.addEventListener('loadedmetadata',los,{once:true})}catch{}}},1500)};
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=30]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+const merk=()=>{if(ep&&au.currentTime>0)try{localStorage.setItem('ki-pos-'+ep.audio,Math.floor(au.currentTime))}catch{}};
+au.addEventListener('pause',merk);document.addEventListener('visibilitychange',()=>{if(document.hidden)merk()});
+$('abo').onclick=async()=>{const u=new URL('feed.xml',location.href).href;let ok=true;try{await navigator.clipboard.writeText(u)}catch{ok=false}
+  $('pmsg').textContent=(ok?'Adresse kopiert. ':'')+'Füge sie in deiner Podcast-App unter «Feed per URL hinzufügen» ein: '+u};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+au.ontimeupdate=()=>{const t=au.currentTime;let c=0;ep.kapitel.forEach((k,i)=>{if(t>=k.start-.2)c=i});[...$('kap').children].forEach((l,i)=>l.setAttribute('aria-current',i===c&&t>0))};
+const T=[1,1.25,1.5];let ti=0;$('tempo').onclick=()=>{ti=(ti+1)%3;au.playbackRate=au.defaultPlaybackRate=T[ti];$('tempo').textContent='Tempo '+String(T[ti]).replace('.',',')+'×'};
+$('kopie').onclick=async()=>{const x=`KI-Überblick: ${ep.titel}\nWoche: ${ep.woche}\n\n`+ep.kapitel.map(k=>`${k.titel}\n${k.text.join('\n')}${k.link?`\nQuelle: ${k.quelle}, ${k.link}`:''}`).join('\n\n');
+  try{await navigator.clipboard.writeText(x);$('pmsg').textContent='Kopiert. In NotebookLM als Textquelle einfügen und dort eine Audio-Übersicht erstellen.'}catch{$('pmsg').textContent='Kopieren nicht möglich. Öffne «Folge nachlesen» und markiere den Text.'}};
+$('folge').oninput=e=>zeig(F_[e.target.value]);
+fetch('podcast.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{F_=d.folgen;if(!F_.length)return;zeig(F_[0]);$('pod').hidden=false;
+  if(F_.length>1){$('folge').hidden=false;$('folge').innerHTML=F_.map((f,i)=>`<option value="${i}">${esc(dat(f.datum))}</option>`).join('')}}).catch(()=>{});
+
+fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const l=d.lead,c=l.chart,max=c?Math.max(...c.werte.map(x=>x.v)):1;
+  $('stand').textContent='Stand: '+dat(d.stand);
+  $('lead').className='w'+(c?' two':'');
+  $('lead').innerHTML=`<div><h1>${esc(l.titel)}</h1><p>${esc(l.text)}</p>${l.hinweis?`<p class="n">${esc(l.hinweis)}</p>`:''}<p class="n">Quelle: <a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.quelle)}</a></p></div>`+(c?`<div class="ch"><h2>${esc(c.titel)}</h2>${c.werte.map(x=>`<div class="bar"><small>${esc(x.l)}</small><i style="width:${Math.max(18,x.v/max*100)}%">${esc(x.v)}</i></div>`).join('')}</div>`:'');
+  $('kurz').innerHTML=d.kurz.map(x=>`<div><small>${esc(x.fuer)}</small><h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p></div>`).join('');
+  $('agenda').innerHTML=d.agenda.map(x=>`<div><dt>${esc(x.wann)}</dt><dd>${esc(x.was)}</dd></div>`).join('');
+  items=d.items.sort((a,b)=>b.d.localeCompare(a.d));draw();
+}).catch(()=>{$('stand').textContent='Die Meldungen konnten nicht geladen werden. Bitte die Seite neu laden.'});
+}
+</script>
+</body></html>
