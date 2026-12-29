@@ -4,5 +4,6 @@ Wöchentliche KI-Meldungen auf Deutsch mit Podcast. Zusammenfassungen, Einordnun
 
 - `index.html` Seite, `news.json` Meldungen, `podcast.json` Folgen mit Kapiteln und Text
 - `feed.xml` Podcast-Feed, erzeugt mit `python3 tools/feed.py`
+- `tools/archiv.py` behält die 5 neuesten Wochen und prüft die Dateien
 - `tools/vertonen.py` macht aus einem Text eine Folge (Piper, Stimme «Thorsten», CC0)
 - Veröffentlicht über GitHub Pages: Branch `main`, Hauptordner

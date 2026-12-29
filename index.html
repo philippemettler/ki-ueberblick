@@ -29,8 +29,9 @@ button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 .bar{margin-top:12px}.bar i{display:flex;align-items:center;justify-content:flex-end;height:clamp(52px,8vw,76px);background:#5b5f66;font:500 clamp(28px,4vw,40px)/1 Geist,sans-serif;padding-inline:12px}
 .bar:last-child i{background:var(--or);color:#0c0d0e}.bar small{font-size:14px;color:#d5d8dc}
 @media(min-width:900px){.lead .w.two{grid-template-columns:1.1fr 1fr;align-items:center;gap:64px}}
+.wahl{display:flex;align-items:center;gap:10px;font-size:15px;flex:0 1 auto;max-width:100%}.wahl select{height:46px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding-inline:12px;font-size:16px;flex:1}
 </style>
-<header class="w top"><b>KI-Überblick</b><span class="mut" id="stand">Meldungen werden geladen …</span></header>
+<header class="w top"><b>KI-Überblick</b><label class="wahl">Woche <select id="woche"></select></label><span class="mut" id="stand">Meldungen werden geladen …</span></header>
 <main>
 <section class="lead"><div class="w" id="lead"></div></section>
 
@@ -48,7 +49,7 @@ button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 </style>
 <section class="pod" id="pod" hidden aria-label="Podcast"><div class="w">
 <div><h2 id="ptitel"></h2><p id="pinfo"></p><audio id="audio" controls preload="metadata"></audio>
-<div class="row"><a id="laden" download>Folge herunterladen</a><button id="abo">Podcast abonnieren</button><button id="tempo">Tempo 1×</button><button id="kopie">Text für NotebookLM kopieren</button><select id="folge" aria-label="Folge wählen" hidden></select></div><p id="pmsg" aria-live="polite"></p></div>
+<div class="row"><a id="laden" download>Folge herunterladen</a><button id="abo">Podcast abonnieren</button><button id="tempo">Tempo 1×</button><button id="kopie">Text für NotebookLM kopieren</button></div><p id="pmsg" aria-live="polite"></p></div>
 <ol id="kap"></ol>
 <details><summary>Folge nachlesen</summary><div id="ptext"></div></details>
 </div></section>
@@ -78,7 +79,7 @@ article h3{font-size:21px;line-height:1.2}.meta{font-size:14px;color:var(--mut)}
 .more{margin-top:18px;width:100%;background:var(--ink);color:var(--bg);font-weight:500}
 </style>
 <section class="w news">
-<h2>Meldungen</h2>
+<h2 id="mt">Meldungen</h2>
 <div class="tools"><input id="q" type="search" placeholder="Suchen, z. B. Schule oder AI Act" aria-label="Meldungen durchsuchen">
 <select id="fuer" aria-label="Zielgruppe"><option value="">Für alle</option><option value="team">Fürs Team</option><option value="firma">Fürs Unternehmen</option><option value="privat">Für mich privat</option></select>
 <select id="reg" aria-label="Region"><option value="">Alle Regionen</option><option>Schweiz</option><option>Europa</option><option>International</option></select></div>
@@ -97,7 +98,7 @@ footer{padding-block:28px 48px;font-size:14px;color:var(--mut)}footer p{max-widt
 </style>
 <section class="ag"><div class="w"><h2>Was als Nächstes ansteht</h2><dl id="agenda"></dl></div></section>
 </main>
-<footer class="w"><p>Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Gemerkte Meldungen bleiben nur in diesem Browser gespeichert.</p></footer>
+<footer class="w"><p>Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Das Archiv umfasst die fünf neuesten Wochen, Älteres wird gelöscht. Gemerkte Meldungen sind nur in diesem Browser markiert und verschwinden mit ihrer Woche.</p></footer>
 
 <script>
 {
@@ -116,7 +117,7 @@ const draw=()=>{
   const q=$('q').value.trim().toLowerCase(),f=$('fuer').value,r=$('reg').value;
   try{sessionStorage.setItem('ki-filter',JSON.stringify({cat,q:$('q').value,f,r}))}catch{}
   const base=items.filter(i=>(!f||i.f.includes(f))&&(!r||i.r===r)&&(!q||[i.t,i.s,i.e,i.q].join(' ').toLowerCase().includes(q)));
-  const inCat=c=>base.filter(i=>!c||(c==='gemerkt'?saved.includes(i.id):i.k===c));
+  const inCat=c=>base.filter(i=>c==='gemerkt'?saved.includes(i.id):(!wo||i.w===wo)&&(!c||i.k===c));
   $('cats').innerHTML=[['','Alle'],...Object.entries(K),['gemerkt','Gemerkt']].map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l} ${inCat(k).length}</button>`).join('');
   const hit=inCat(cat);
   $('zahl').textContent=hit.length?`${hit.length} ${hit.length===1?'Meldung':'Meldungen'}, neueste zuerst`:cat==='gemerkt'&&!saved.length?'Noch nichts gemerkt. Tippe bei einer Meldung auf «Merken».':'Keine Meldung passt zu dieser Auswahl. Entferne einen Filter oder ändere den Suchbegriff.';
@@ -150,18 +151,28 @@ au.ontimeupdate=()=>{const t=au.currentTime;let c=0;ep.kapitel.forEach((k,i)=>{i
 const T=[1,1.25,1.5];let ti=0;$('tempo').onclick=()=>{ti=(ti+1)%3;au.playbackRate=au.defaultPlaybackRate=T[ti];$('tempo').textContent='Tempo '+String(T[ti]).replace('.',',')+'×'};
 $('kopie').onclick=async()=>{const x=`KI-Überblick: ${ep.titel}\nWoche: ${ep.woche}\n\n`+ep.kapitel.map(k=>`${k.titel}\n${k.text.join('\n')}${k.link?`\nQuelle: ${k.quelle}, ${k.link}`:''}`).join('\n\n');
   try{await navigator.clipboard.writeText(x);$('pmsg').textContent='Kopiert. In NotebookLM als Textquelle einfügen und dort eine Audio-Übersicht erstellen.'}catch{$('pmsg').textContent='Kopieren nicht möglich. Öffne «Folge nachlesen» und markiere den Text.'}};
-$('folge').oninput=e=>zeig(F_[e.target.value]);
-fetch('podcast.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{F_=d.folgen;if(!F_.length)return;zeig(F_[0]);$('pod').hidden=false;
-  if(F_.length>1){$('folge').hidden=false;$('folge').innerHTML=F_.map((f,i)=>`<option value="${i}">${esc(dat(f.datum))}</option>`).join('')}}).catch(()=>{});
-
-fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  const l=d.lead,c=l.chart,max=c?Math.max(...c.werte.map(x=>x.v)):1;
+let D=null,wo='';
+const holen=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
+const woche=()=>{
+  const id=location.hash.replace('#woche-',''),w=location.hash==='#alle-wochen'?null:D.wochen.find(x=>x.id===id)||D.wochen[0];
+  wo=w?w.id:'';n=12;$('woche').value=wo;
+  const l=w&&w.lead,c=l&&l.chart,max=c?Math.max(...c.werte.map(x=>x.v)):1;
+  document.querySelector('.lead').hidden=!l;$('lead').className='w'+(c?' two':'');
+  $('lead').innerHTML=l?`<div><h1>${esc(l.titel)}</h1><p>${esc(l.text)}</p>${l.hinweis?`<p class="n">${esc(l.hinweis)}</p>`:''}<p class="n">Quelle: <a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.quelle)}</a></p></div>`+(c?`<div class="ch"><h2>${esc(c.titel)}</h2>${c.werte.map(x=>`<div class="bar"><small>${esc(x.l)}</small><i style="width:${Math.max(18,x.v/max*100)}%">${esc(x.v)}</i></div>`).join('')}</div>`:''):'';
+  const k=w?w.kurz:[];$('kurz').hidden=!k.length;
+  $('kurz').innerHTML=k.map(x=>`<div><small>${esc(x.fuer)}</small><h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p></div>`).join('');
+  $('mt').textContent=w?'Meldungen vom '+w.woche:'Meldungen aller Wochen';
+  const f=F_.find(x=>x.datum===wo);$('pod').hidden=!f;
+  if(!f){merk();au.pause()}else if(f!==ep){merk();zeig(f)}
+  draw()};
+$('woche').onchange=e=>{location.hash=e.target.value?'woche-'+e.target.value:'alle-wochen'};
+addEventListener('hashchange',()=>{if(D){woche();scrollTo(0,0)}});
+Promise.all([holen('news.json'),holen('podcast.json').catch(()=>({folgen:[]}))]).then(([d,p])=>{
+  D=d;F_=p.folgen;items=d.items.sort((a,b)=>b.d.localeCompare(a.d));
   $('stand').textContent='Stand: '+dat(d.stand);
-  $('lead').className='w'+(c?' two':'');
-  $('lead').innerHTML=`<div><h1>${esc(l.titel)}</h1><p>${esc(l.text)}</p>${l.hinweis?`<p class="n">${esc(l.hinweis)}</p>`:''}<p class="n">Quelle: <a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.quelle)}</a></p></div>`+(c?`<div class="ch"><h2>${esc(c.titel)}</h2>${c.werte.map(x=>`<div class="bar"><small>${esc(x.l)}</small><i style="width:${Math.max(18,x.v/max*100)}%">${esc(x.v)}</i></div>`).join('')}</div>`:'');
-  $('kurz').innerHTML=d.kurz.map(x=>`<div><small>${esc(x.fuer)}</small><h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p></div>`).join('');
+  $('woche').innerHTML=d.wochen.map(w=>`<option value="${esc(w.id)}">${esc(w.woche)}</option>`).join('')+'<option value="">Alle Wochen</option>';
   $('agenda').innerHTML=d.agenda.map(x=>`<div><dt>${esc(x.wann)}</dt><dd>${esc(x.was)}</dd></div>`).join('');
-  items=d.items.sort((a,b)=>b.d.localeCompare(a.d));draw();
+  woche();
 }).catch(()=>{$('stand').textContent='Die Meldungen konnten nicht geladen werden. Bitte die Seite neu laden.'});
 }
 </script>
