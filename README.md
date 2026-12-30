@@ -1,4 +1,4 @@
-# KI-Überblick
+# AI-Update
 
 Wöchentliche KI-Meldungen auf Deutsch mit Podcast. Zusammenfassungen, Einordnungen und Podcasttexte schreibt Claude, eine KI von Anthropic; die Stimme ist künstlich. Massgebend sind die verlinkten Quellen.
 

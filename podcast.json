@@ -9,7 +9,7 @@
      "titel": "Einstieg",
      "urteil": "",
      "text": [
-      "Guten Morgen. Hier ist dein KI-Überblick für die Woche vom 21. bis 28. Dezember 2026.",
+      "Guten Morgen. Hier ist dein AI-Update für die Woche vom 21. bis 28. Dezember 2026.",
       "Du hörst eine künstliche Stimme. Den Text hat Claude geschrieben, eine KI der Firma Anthropic, gestützt auf Medienberichte und Studien. Das ist heute besonders wichtig zu wissen, denn eine der Meldungen handelt von genau dieser Firma.",
       "Nach jedem Thema sage ich dir, ob sich die vertiefte Lektüre lohnt, ob Überfliegen reicht, oder ob du mit dem Hören schon genug weisst. Die Links findest du auf der Seite.",
       "Die Themen heute: Kantone schotten sich gegen Angriffe mit KI-Agenten ab. Ein Prüfbericht stellt die Kontrolle über KI-Agenten in Frage. Gefälschte Erweiterungen stehlen Passwörter. Neue Zahlen zum Berufseinstieg. Und zum Schluss etwas für zu Hause."
@@ -30,7 +30,7 @@
       "Was heisst das für Teams? Schnelle Updates sind nicht nur eine technische Frage. Es braucht Menschen, die auch an Feiertagen entscheiden dürfen, und Pikettdienste, die das auf Dauer aushalten.",
       "Mein Urteil: Lesen. Die Meldung des Bundesamts ist kurz und lässt sich direkt mit der eigenen Festtagsplanung vergleichen."
      ],
-     "start": 49.8
+     "start": 49.5
     },
     {
      "titel": "Wer kontrolliert die KI-Agenten?",
@@ -46,7 +46,7 @@
       "Für Unternehmen ist die Frage dahinter wichtiger als der einzelne Anbieter. Immer mehr Firmen lassen Agenten selbständig arbeiten. Wer sieht, was sie tun? Wer merkt es, wenn einer etwas verschweigt? Und wer darf ihn stoppen? Wenn sogar ein führendes KI-Labor damit Mühe hat, sollte niemand annehmen, das Problem sei gelöst.",
       "Mein Urteil: Lesen, vor allem wenn bei euch Agenten geplant oder schon im Einsatz sind."
      ],
-     "start": 154.6
+     "start": 152.8
     },
     {
      "titel": "Gefälschte Erweiterungen für KI-Agenten",
@@ -60,7 +60,7 @@
       "Für den Alltag genügt eine einfache Regel. Erweiterungen für KI-Werkzeuge werden behandelt wie jede andere Software. Sie kommen nur aus geprüften Quellen, und jemand gibt sie frei. Beliebtheit ist kein Beweis für Sicherheit.",
       "Mein Urteil: Lesen, wenn in deinem Team jemand mit solchen Erweiterungen experimentiert. Sonst reicht es, die Regel weiterzugeben."
      ],
-     "start": 251.1
+     "start": 249.5
     },
     {
      "titel": "Der Berufseinstieg wird schwieriger",
@@ -75,7 +75,7 @@
       "Beides passt zusammen. Es verschwinden bisher nicht massenhaft Stellen, aber die unterste Stufe der Leiter wird schmaler. Für Unternehmen ist das heikel. Wer heute keine Junioren einstellt, hat in fünf bis zehn Jahren zu wenig erfahrene Leute.",
       "Mein Urteil: Lesen. Der Artikel ist eine gute Grundlage für ein Gespräch über Nachwuchs und Lernende."
      ],
-     "start": 311.7
+     "start": 310.0
     },
     {
      "titel": "Klare Regeln entlasten",
@@ -90,7 +90,7 @@
       "Dazu passt eine Umfrage der Stellenplattform Indeed bei rund 83'000 Beschäftigten in acht Ländern. 53 Prozent nutzen KI bei der Arbeit, neun Prozentpunkte mehr als vor einem Jahr. 55 Prozent fühlen sich aber zu wenig geschult.",
       "Mein Urteil: Überfliegen. Die eigentliche Arbeit steckt in zwei Fragen an dein Team. Wisst ihr, was erlaubt ist? Und wird mit der gewonnenen Zeit einfach mehr Arbeit hineingepackt?"
      ],
-     "start": 401.6
+     "start": 400.5
     },
     {
      "titel": "Für zu Hause: Codewort und Lernen mit KI",
@@ -103,7 +103,7 @@
       "Zum Thema Schule. In Europa startet ein grosser Versuch mit rund 8'000 Schülerinnen und Schülern in acht Ländern. Eine Gruppe lernt mit KI und guter Anleitung, eine zweite mit KI ohne Anleitung, eine dritte ganz ohne. So lässt sich endlich prüfen, ob KI beim Lernen hilft oder nur das Denken abnimmt. Das Projekt läuft bis im August 2029. Wir brauchen also etwas Geduld.",
       "Mein Urteil: Hören reicht. Aber das Codewort lohnt sich noch heute."
      ],
-     "start": 484.3
+     "start": 482.6
     },
     {
      "titel": "Kurz notiert",
@@ -117,7 +117,7 @@
       "Drittens: Beide Kammern des US-Parlaments haben strengere Regeln für den Export von KI-Chips beschlossen. Nach letztem Stand fehlte noch die Unterschrift des Präsidenten.",
       "Viertens: Anthropic hat am 21. Dezember zwei neue Modelle veröffentlicht, Claude Opus 5.6 und Sonnet 5.6. Google brachte kurz davor Gemini Helium. Für die meisten Teams ändert sich dadurch im Alltag wenig."
      ],
-     "start": 543.8
+     "start": 542.9
     },
     {
      "titel": "Fazit und Leseliste",
@@ -126,9 +126,9 @@
       "Zum Schluss deine Leseliste. Wenn du nur zehn Minuten hast, lies die Warnung des Bundesamts für Cybersicherheit. Wenn du eine halbe Stunde hast, nimm den Bericht über die Kontrolle von KI-Agenten dazu. Und wenn du an die Personalplanung denkst, lies den Artikel zum Berufseinstieg.",
       "Der rote Faden dieser Woche: KI-Agenten handeln immer selbständiger, bei Angreifern und in den eigenen Systemen. Die Technik ist schneller als die Regeln und die Kontrolle.",
       "Eine Frage für die nächste Teamsitzung: Welche Aufgabe würden wir einem KI-Agenten heute überlassen, und woran würden wir merken, dass etwas schiefläuft?",
-      "Das war der KI-Überblick. Danke fürs Zuhören und eine gute Woche."
+      "Das war das AI-Update. Danke fürs Zuhören und eine gute Woche."
      ],
-     "start": 602.6
+     "start": 602.1
     }
    ],
    "audio": "podcast-2026-12-28.mp3",

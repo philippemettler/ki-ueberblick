@@ -4,7 +4,7 @@ from piper_tts import PiperVoice
 # Aufruf: python3 tools/vertonen.py folge.json <Modellordner> <Ausgabe.mp3> <Meta.json>
 src, m, mp3, meta = sys.argv[1:5]
 F = json.load(open(src))
-SAY = {"METR":"Meter", "JFrog":"Dschäi-Frogg", "Anthropic":"Änthroppik", "Claude":"Klohd", "ChatGPT":"Tschätt G P T",
+SAY = {"AI-Update":"Eh-Ei Apdeet", "METR":"Meter", "JFrog":"Dschäi-Frogg", "Anthropic":"Änthroppik", "Claude":"Klohd", "ChatGPT":"Tschätt G P T",
  "Wellhub":"Well-Habb", "Indeed":"Indiid", "OECD":"O-E-C-D", "MIT":"Emm-Ei-Ti", "USA":"U-S-A", "US-":"U-S-", "Research":"Rissörtsch",
  "Nature":"Neetscher", "Junioren":"Junjoren", "Gemini":"Dschemmini", "Cookies":"Kuckies", "Updates":"Apdeets", "Google":"Guhgel"}
 def say(t):
@@ -36,7 +36,7 @@ for i, k in enumerate(F["kapitel"]):
         add(sil(.35))
 add(chime([784, 587, 392]))
 sf.write("/tmp/p.wav", np.concatenate(out), sr)
-subprocess.run(["ffmpeg","-y","-loglevel","error","-i","/tmp/p.wav","-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ar","44100","-ac","1","-b:a","64k","-metadata","title=KI-Überblick, "+F["titel"],"-metadata","artist=KI-Überblick",mp3], check=True)
+subprocess.run(["ffmpeg","-y","-loglevel","error","-i","/tmp/p.wav","-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ar","44100","-ac","1","-b:a","64k","-metadata","title=AI-Update, "+F["titel"],"-metadata","artist=AI-Update",mp3], check=True)
 F["audio"] = mp3.split("/")[-1]; F["dauer"] = round(n/sr)
 for k, t in zip(F["kapitel"], chap): k["start"] = round(t, 1)
 json.dump(F, open(meta, "w"), ensure_ascii=False, indent=1)
