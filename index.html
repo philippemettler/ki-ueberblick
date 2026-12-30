@@ -6,7 +6,7 @@
 <link rel="alternate" type="application/rss+xml" title="KI-Überblick" href="feed.xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#f0f1f3);--mut:light-dark(#4c5056,#a9adb4);--card:light-dark(#fff,#1f2124);--line:light-dark(#c6c9ce,#383b40);--or:#ff4f00}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#f0f1f3);--mut:light-dark(#4c5056,#a9adb4);--card:light-dark(#fff,#1f2124);--line:light-dark(#c6c9ce,#383b40);--or:#ff4f00;--band:light-dark(#fff,#0c0d0e);--grau:light-dark(#b9bdc4,#5b5f66);--akz:light-dark(#b03600,#ff7a3d);--pb:light-dark(#ff4f00,#26282c);--pi:light-dark(#0c0d0e,#f4f5f6);--pl:light-dark(#0c0d0e,#ff7a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
@@ -16,36 +16,39 @@ h2{font-size:clamp(26px,4vw,36px)}a{color:inherit;text-underline-offset:3px}
 button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .mut{color:var(--mut)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script>{let t=null;try{t=localStorage.getItem('ki-design')}catch{}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}</script></head><body>
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;padding-block:16px}
 .top b{font-size:20px;font-weight:600;letter-spacing:-.02em}.top span{font-size:14px}
-.lead{background:#0c0d0e;color:#f4f5f6}
+.lead{background:var(--band)}
 .lead .w{display:grid;gap:36px;padding-block:clamp(32px,6vw,68px)}
 .lead h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05}
-.lead p{margin-top:18px;max-width:60ch}.lead .n{font-size:14px;color:#b4b8be}
-.ch h2{font-size:16px;letter-spacing:0;line-height:1.4;color:#d5d8dc;margin-bottom:14px}
-.bar{margin-top:12px}.bar i{display:flex;align-items:center;justify-content:flex-end;height:clamp(52px,8vw,76px);background:#5b5f66;font:500 clamp(28px,4vw,40px)/1 Geist,sans-serif;padding-inline:12px}
-.bar:last-child i{background:var(--or);color:#0c0d0e}.bar small{font-size:14px;color:#d5d8dc}
+.lead p{margin-top:18px;max-width:60ch}.lead .n{font-size:14px;color:var(--mut)}
+.ch h2{font-size:16px;letter-spacing:0;line-height:1.4;color:var(--mut);margin-bottom:14px}
+.bar{margin-top:12px}.bar i{display:flex;align-items:center;justify-content:flex-end;height:clamp(52px,8vw,76px);background:var(--grau);font:500 clamp(28px,4vw,40px)/1 Geist,sans-serif;padding-inline:12px}
+.bar:last-child i{background:var(--or);color:#0c0d0e}.bar small{font-size:14px;color:var(--mut)}
 @media(min-width:900px){.lead .w.two{grid-template-columns:1.1fr 1fr;align-items:center;gap:64px}}
 .wahl{display:flex;align-items:center;gap:10px;font-size:15px;flex:0 1 auto;max-width:100%}.wahl select{height:46px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding-inline:12px;font-size:16px;flex:1}
+.thema{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}.thema button{min-height:44px;padding:0 16px;border:0;background:var(--card);cursor:pointer;font-size:15px}.thema button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.thema button:focus-visible{outline-offset:-4px}
 </style>
-<header class="w top"><b>KI-Überblick</b><label class="wahl">Woche <select id="woche"></select></label><span class="mut" id="stand">Meldungen werden geladen …</span></header>
+<header class="w top"><b>KI-Überblick</b><label class="wahl">Woche <select id="woche"></select></label><div class="thema" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="dark">Dunkel</button></div><span class="mut" id="stand">Meldungen werden geladen …</span></header>
 <main>
 <section class="lead"><div class="w" id="lead"></div></section>
 
 <style>
-.pod{background:var(--or);color:#0c0d0e}.pod .w{padding-block:36px;display:grid;gap:24px}
+.pod{background:var(--pb);color:var(--pi)}.pod .w{padding-block:36px;display:grid;gap:24px}
 .pod h2{max-width:22ch}.pod p{margin-top:10px;overflow-wrap:anywhere}.pod audio{width:100%;margin-top:18px;display:block}
-.pod button,.pod select,.pod .row a{min-height:44px;border:1px solid #0c0d0e;background:none;border-radius:4px;padding:0 14px;cursor:pointer;font-size:16px;color:#0c0d0e}
+.pod button,.pod select,.pod .row a{min-height:44px;border:1px solid var(--pi);background:none;border-radius:4px;padding:0 14px;cursor:pointer;font-size:16px;color:var(--pi)}
 .pod .row a{display:inline-flex;align-items:center;text-decoration:none}.pod .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pod ol{list-style:none;margin:0;padding:0}
-.pod li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid #0c0d0e;padding-block:4px}
+.pod li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--pi);padding-block:4px}
 .pod li button{border:0;text-align:left;padding:4px 0;line-height:1.3;display:flex;gap:12px;align-items:center}.pod li span{font-variant-numeric:tabular-nums;flex:none;width:3em}
-.pod li a{padding-block:10px;font-weight:600}.pod li[aria-current=true] button{font-weight:600}
-.pod details{border-top:1px solid #0c0d0e;padding-top:12px}.pod summary{cursor:pointer;min-height:36px;font-weight:500}.pod details h3{font-size:19px;margin-top:20px}.pod details p{max-width:70ch}
-.pod :focus-visible{outline-color:#0c0d0e}
+.pod li a{color:var(--pl);padding-block:10px;font-weight:600}.pod li[aria-current=true] button{font-weight:600}
+.pod details{border-top:1px solid var(--pi);padding-top:12px}.pod summary{cursor:pointer;min-height:36px;font-weight:500}.pod details h3{font-size:19px;margin-top:20px}.pod details p{max-width:70ch}
+.pod :focus-visible{outline-color:var(--pi)}
 @media(min-width:900px){.pod .w{grid-template-columns:1fr 1fr;gap:28px 64px}.pod details{grid-column:1/-1}}
+.pod select option{color:#0c0d0e;background:#fff}
 </style>
 <section class="pod" id="pod" hidden aria-label="Podcast"><div class="w">
 <div><h2 id="ptitel"></h2><p id="pinfo"></p><audio id="audio" controls preload="metadata"></audio>
@@ -90,9 +93,9 @@ article h3{font-size:21px;line-height:1.2}.meta{font-size:14px;color:var(--mut)}
 </section>
 
 <style>
-.ag{background:#0c0d0e;color:#f4f5f6;padding-block:52px}.ag dl{margin:24px 0 0}
-.ag dl div{display:grid;gap:2px 24px;padding-block:14px;border-top:1px solid #3a3d42}
-.ag dt{font-weight:500;color:#ff7a3d}.ag dd{margin:0}
+.ag{background:var(--band);padding-block:52px}.ag dl{margin:24px 0 0}
+.ag dl div{display:grid;gap:2px 24px;padding-block:14px;border-top:1px solid var(--line)}
+.ag dt{font-weight:500;color:var(--akz)}.ag dd{margin:0}
 @media(min-width:700px){.ag dl div{grid-template-columns:200px 1fr}}
 footer{padding-block:28px 48px;font-size:14px;color:var(--mut)}footer p{max-width:75ch}
 </style>
@@ -151,6 +154,13 @@ au.ontimeupdate=()=>{const t=au.currentTime;let c=0;ep.kapitel.forEach((k,i)=>{i
 const T=[1,1.25,1.5];let ti=0;$('tempo').onclick=()=>{ti=(ti+1)%3;au.playbackRate=au.defaultPlaybackRate=T[ti];$('tempo').textContent='Tempo '+String(T[ti]).replace('.',',')+'×'};
 $('kopie').onclick=async()=>{const x=`KI-Überblick: ${ep.titel}\nWoche: ${ep.woche}\n\n`+ep.kapitel.map(k=>`${k.titel}\n${k.text.join('\n')}${k.link?`\nQuelle: ${k.quelle}, ${k.link}`:''}`).join('\n\n');
   try{await navigator.clipboard.writeText(x);$('pmsg').textContent='Kopiert. In NotebookLM als Textquelle einfügen und dort eine Audio-Übersicht erstellen.'}catch{$('pmsg').textContent='Kopieren nicht möglich. Öffne «Folge nachlesen» und markiere den Text.'}};
+const root=document.documentElement,nacht=matchMedia('(prefers-color-scheme:dark)');let wahl=null;try{wahl=localStorage.getItem('ki-design')}catch{}
+const design=()=>{if(wahl&&root.dataset.theme!==wahl)root.dataset.theme=wahl;const t=root.dataset.theme||(nacht.matches?'dark':'light');
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#141517':'#e9eaec'};
+document.querySelector('.thema').onclick=e=>{const t=e.target.dataset.t;if(!t)return;wahl=t;try{localStorage.setItem('ki-design',t)}catch{}design()};
+nacht.addEventListener('change',design);const mo=new MutationObserver(design);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});design();
+
 let D=null,wo='';
 const holen=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
 const woche=()=>{
