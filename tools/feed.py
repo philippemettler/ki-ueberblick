@@ -16,7 +16,7 @@ open("feed.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>KI-Überblick</title><link>{B}</link><language>de-ch</language><atom:link href="{B}feed.xml" rel="self" type="application/rss+xml"/>
 <description>Die KI-Woche in rund zehn Minuten, mit Einordnung und Leseempfehlung. Schwerpunkt Schweiz und Europa. Text und Stimme sind mit KI erzeugt.</description>
-<itunes:author>KI-Überblick</itunes:author><itunes:image href="{B}cover.png"/><itunes:category text="Technology"/><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
+<itunes:author>KI-Überblick</itunes:author><itunes:image href="{B}podcast-cover.png"/><itunes:category text="Technology"/><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
 {chr(10).join(map(folge, F))}
 </channel></rss>
 """)

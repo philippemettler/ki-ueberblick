@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>KI-Überblick</title><link>https://philippemettler.github.io/ki-ueberblick/</link><language>de-ch</language><atom:link href="https://philippemettler.github.io/ki-ueberblick/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Die KI-Woche in rund zehn Minuten, mit Einordnung und Leseempfehlung. Schwerpunkt Schweiz und Europa. Text und Stimme sind mit KI erzeugt.</description>
-<itunes:author>KI-Überblick</itunes:author><itunes:image href="https://philippemettler.github.io/ki-ueberblick/cover.png"/><itunes:category text="Technology"/><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
+<itunes:author>KI-Überblick</itunes:author><itunes:image href="https://philippemettler.github.io/ki-ueberblick/podcast-cover.png"/><itunes:category text="Technology"/><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
 <item><title>Angreifer, die nicht schlafen, und ein Prüfbericht mit Folgen</title><description>Woche vom 21. bis 28. Dezember 2026. Text von Claude, einer KI von Anthropic, gelesen von einer künstlichen Stimme.
 
 0:00 Einstieg
