@@ -34,7 +34,7 @@ button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 .wahl{display:flex;align-items:center;gap:10px;font-size:15px;flex:0 1 auto;max-width:100%}.wahl select{height:46px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding-inline:12px;font-size:16px;flex:1}
 .thema{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}.thema button{min-height:44px;padding:0 16px;border:0;background:var(--card);cursor:pointer;font-size:15px}.thema button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.thema button:focus-visible{outline-offset:-4px}
 </style>
-<header class="w top"><b class="marke"><svg viewBox="0 0 492 707" aria-hidden="true"><path d="M203.8 699.9C203.3 688.8 203.7 641.1 204.3 640.6C204.5 640.3 207.2 639.3 210.2 638.3C231.8 631.0 256.8 617.8 279.3 601.8C328.0 567.2 368.6 513.8 388.5 458.1C394.4 441.4 395.0 439.4 400.0 419.5C409.1 382.9 410.2 327.9 402.5 293.5C402.2 292.3 401.9 290.7 401.7 290.0C399.6 278.2 394.1 258.6 389.4 246.0C374.5 205.8 355.8 176.4 324.0 142.9C294.7 112.1 243.8 81.3 206.2 71.5C203.4 70.8 203.6 74.0 203.9 34.8L204.1 -0.1L206.7 0.3C272.5 8.7 334.3 40.4 389.2 93.8C392.8 97.2 404.8 110.4 408.2 114.5C409.4 116.0 412.1 119.3 414.1 121.8C422.1 131.5 436.4 151.9 441.6 161.2C442.8 163.4 445.0 167.3 446.4 169.8C458.4 190.6 471.7 221.9 477.8 243.8C478.7 247.1 479.9 251.3 480.5 253.2C483.1 262.2 488.0 289.3 489.3 301.9C489.7 306.0 490.2 311.4 490.5 314.0C492.4 332.5 492.1 367.5 489.7 391.8C488.4 405.5 484.9 427.0 482.0 438.8C481.5 441.0 480.7 444.3 480.3 446.2C476.6 462.1 467.7 488.2 460.1 505.2C448.5 531.4 428.7 564.3 414.0 582.0C412.7 583.5 409.0 588.0 405.7 592.0C390.0 610.9 370.9 629.2 351.2 644.2C322.3 666.2 287.1 684.7 254.1 695.2C246.8 697.5 243.9 698.4 234.8 700.7C227.0 702.8 226.5 702.9 223.2 703.5C221.6 703.8 219.7 704.3 219.0 704.5C218.1 704.9 205.3 707.0 204.2 707.0C204.2 707.0 204.0 703.8 203.8 699.9ZM132.6 544.7L132.8 511.9L140.8 508.8C173.6 496.0 202.6 471.6 219.7 442.5C267.0 361.6 243.2 261.5 166.2 217.1C159.2 213.0 143.9 206.6 136.0 204.4C134.8 204.1 133.5 203.6 133.1 203.4C132.3 202.7 132.2 139.0 133.0 138.2C133.4 137.8 135.9 138.0 141.1 138.6C172.9 142.3 208.5 155.7 233.8 173.4C235.7 174.7 239.6 177.5 242.5 179.5C263.8 194.3 287.8 222.2 302.2 248.9C340.6 320.1 338.1 403.3 295.4 474.1C289.7 483.7 279.2 498.1 272.8 505.2C270.6 507.7 267.5 511.2 266.0 512.9C261.8 517.8 246.3 531.3 237.8 537.6C220.3 550.2 202.5 559.5 181.3 567.1C172.8 570.1 160.3 573.4 151.8 574.8C150.6 575.0 149.3 575.2 148.8 575.3C147.7 575.6 133.5 577.5 132.9 577.5C132.7 577.5 132.6 562.7 132.6 544.7ZM72.0 436.7C71.3 436.6 69.1 436.3 67.0 436.0C32.6 431.1 3.9 398.9 0.5 361.5C-4.7 304.0 54.0 259.6 107.2 280.8C171.9 306.6 173.7 398.0 110.2 429.5C103.4 432.9 101.5 433.5 93.0 435.6C88.9 436.5 75.3 437.3 72.0 436.7Z"/></svg>AI-Update</b><label class="wahl"><span id="wl">Woche</span> <select id="woche"></select></label><div class="thema" id="spr" role="group" aria-label="Sprache, Language, Lingua"><button data-l="de" lang="de" aria-label="Deutsch">DE</button><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="it" lang="it" aria-label="Italiano">IT</button></div><div class="thema" id="des" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="dark">Dunkel</button></div><span class="mut" id="stand">Meldungen werden geladen …</span></header>
+<header class="w top"><b class="marke"><svg viewBox="0 0 492 707" aria-hidden="true"><path d="M203.8 699.9C203.3 688.8 203.7 641.1 204.3 640.6C204.5 640.3 207.2 639.3 210.2 638.3C231.8 631.0 256.8 617.8 279.3 601.8C328.0 567.2 368.6 513.8 388.5 458.1C394.4 441.4 395.0 439.4 400.0 419.5C409.1 382.9 410.2 327.9 402.5 293.5C402.2 292.3 401.9 290.7 401.7 290.0C399.6 278.2 394.1 258.6 389.4 246.0C374.5 205.8 355.8 176.4 324.0 142.9C294.7 112.1 243.8 81.3 206.2 71.5C203.4 70.8 203.6 74.0 203.9 34.8L204.1 -0.1L206.7 0.3C272.5 8.7 334.3 40.4 389.2 93.8C392.8 97.2 404.8 110.4 408.2 114.5C409.4 116.0 412.1 119.3 414.1 121.8C422.1 131.5 436.4 151.9 441.6 161.2C442.8 163.4 445.0 167.3 446.4 169.8C458.4 190.6 471.7 221.9 477.8 243.8C478.7 247.1 479.9 251.3 480.5 253.2C483.1 262.2 488.0 289.3 489.3 301.9C489.7 306.0 490.2 311.4 490.5 314.0C492.4 332.5 492.1 367.5 489.7 391.8C488.4 405.5 484.9 427.0 482.0 438.8C481.5 441.0 480.7 444.3 480.3 446.2C476.6 462.1 467.7 488.2 460.1 505.2C448.5 531.4 428.7 564.3 414.0 582.0C412.7 583.5 409.0 588.0 405.7 592.0C390.0 610.9 370.9 629.2 351.2 644.2C322.3 666.2 287.1 684.7 254.1 695.2C246.8 697.5 243.9 698.4 234.8 700.7C227.0 702.8 226.5 702.9 223.2 703.5C221.6 703.8 219.7 704.3 219.0 704.5C218.1 704.9 205.3 707.0 204.2 707.0C204.2 707.0 204.0 703.8 203.8 699.9ZM132.6 544.7L132.8 511.9L140.8 508.8C173.6 496.0 202.6 471.6 219.7 442.5C267.0 361.6 243.2 261.5 166.2 217.1C159.2 213.0 143.9 206.6 136.0 204.4C134.8 204.1 133.5 203.6 133.1 203.4C132.3 202.7 132.2 139.0 133.0 138.2C133.4 137.8 135.9 138.0 141.1 138.6C172.9 142.3 208.5 155.7 233.8 173.4C235.7 174.7 239.6 177.5 242.5 179.5C263.8 194.3 287.8 222.2 302.2 248.9C340.6 320.1 338.1 403.3 295.4 474.1C289.7 483.7 279.2 498.1 272.8 505.2C270.6 507.7 267.5 511.2 266.0 512.9C261.8 517.8 246.3 531.3 237.8 537.6C220.3 550.2 202.5 559.5 181.3 567.1C172.8 570.1 160.3 573.4 151.8 574.8C150.6 575.0 149.3 575.2 148.8 575.3C147.7 575.6 133.5 577.5 132.9 577.5C132.7 577.5 132.6 562.7 132.6 544.7ZM72.0 436.7C71.3 436.6 69.1 436.3 67.0 436.0C32.6 431.1 3.9 398.9 0.5 361.5C-4.7 304.0 54.0 259.6 107.2 280.8C171.9 306.6 173.7 398.0 110.2 429.5C103.4 432.9 101.5 433.5 93.0 435.6C88.9 436.5 75.3 437.3 72.0 436.7Z"/></svg>AI-Update</b><label class="wahl">Woche <select id="woche"></select></label><div class="thema" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="dark">Dunkel</button></div><span class="mut" id="stand">Meldungen werden geladen …</span></header>
 <main>
 <section class="lead"><div class="w" id="lead"></div></section>
 
@@ -55,7 +55,7 @@ button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 <div><h2 id="ptitel"></h2><p id="pinfo"></p><audio id="audio" controls preload="metadata"></audio>
 <div class="row"><a id="laden" download>Folge herunterladen</a><button id="abo">Podcast abonnieren</button><button id="tempo">Tempo 1×</button><button id="kopie">Text für NotebookLM kopieren</button></div><p id="pmsg" aria-live="polite"></p></div>
 <ol id="kap"></ol>
-<details><summary id="nl">Folge nachlesen</summary><div id="ptext"></div></details>
+<details><summary>Folge nachlesen</summary><div id="ptext"></div></details>
 </div></section>
 
 <style>
@@ -88,7 +88,7 @@ article h3{font-size:21px;line-height:1.2}.meta{font-size:14px;color:var(--mut)}
 <h2 id="mt">Meldungen</h2>
 <div class="tools"><input id="q" type="search" placeholder="Suchen, z. B. Schule oder AI Act" aria-label="Meldungen durchsuchen">
 <select id="fuer" aria-label="Zielgruppe"><option value="">Für alle</option><option value="team">Fürs Team</option><option value="firma">Fürs Unternehmen</option><option value="privat">Für mich privat</option></select>
-<select id="reg" aria-label="Region"><option value="">Alle Regionen</option><option value="Schweiz">Schweiz</option><option value="Europa">Europa</option><option value="International">International</option></select></div>
+<select id="reg" aria-label="Region"><option value="">Alle Regionen</option><option>Schweiz</option><option>Europa</option><option>International</option></select></div>
 <div class="cats" id="cats" role="group" aria-label="Themen"></div>
 <p class="mut" id="zahl" aria-live="polite"></p>
 <div class="list" id="list"></div>
@@ -102,22 +102,19 @@ article h3{font-size:21px;line-height:1.2}.meta{font-size:14px;color:var(--mut)}
 @media(min-width:700px){.ag dl div{grid-template-columns:200px 1fr}}
 footer{padding-block:28px 48px;font-size:14px;color:var(--mut)}footer p{max-width:75ch}
 </style>
-<section class="ag"><div class="w"><h2 id="agt">Was als Nächstes ansteht</h2><dl id="agenda"></dl></div></section>
+<section class="ag"><div class="w"><h2>Was als Nächstes ansteht</h2><dl id="agenda"></dl></div></section>
 </main>
-<footer class="w"><p id="fuss">Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Das Archiv umfasst die fünf neuesten Wochen, Älteres wird gelöscht. Gemerkte Meldungen sind nur in diesem Browser markiert und verschwinden mit ihrer Woche.</p></footer>
+<footer class="w"><p>Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Das Archiv umfasst die fünf neuesten Wochen, Älteres wird gelöscht. Gemerkte Meldungen sind nur in diesem Browser markiert und verschwinden mit ihrer Woche.</p></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https:\/\//.test(u)?esc(u):'#';
-const U={"de": {"loc": "de-CH", "K": ["Neue Möglichkeiten", "Beispiele", "Politik und Regeln", "Sicherheit", "Arbeitsmarkt", "Kinder und Bildung", "Mensch und Gesellschaft", "Unternehmen"], "Kn": ["Alle", "Neues", "Praxis", "Politik", "Sicherheit", "Arbeit", "Kinder", "Mensch", "Firmen", "Gemerkt"], "F": ["Team", "Unternehmen", "Privat"], "R": ["Schweiz", "Europa", "International"], "alle": "Alle", "gem": "Gemerkt", "woche": "Woche", "hell": "Hell", "dunkel": "Dunkel", "design": "Design", "stand": "Stand: ", "lade": "Meldungen werden geladen …", "fehler": "Die Meldungen konnten nicht geladen werden. Bitte die Seite neu laden.", "laden": "Folge herunterladen", "abo": "Podcast abonnieren", "tempo": "Tempo ", "kopie": "Text für NotebookLM kopieren", "lesen": "Folge nachlesen", "pinfo": "Podcast zur Woche vom {w}, {m} Minuten, mit künstlicher Stimme", "urteil": {"Lesen": "Lesen", "Überfliegen": "Überfliegen", "Hören reicht": "Hören reicht"}, "abook": "Adresse kopiert. ", "abot": "Füge sie in deiner Podcast-App unter «Feed per URL hinzufügen» ein: ", "kok": "Kopiert. In NotebookLM als Textquelle einfügen und dort eine Audio-Übersicht erstellen.", "knein": "Kopieren nicht möglich. Öffne «Folge nachlesen» und markiere den Text.", "q": "Suchen, z. B. Schule oder AI Act", "ql": "Meldungen durchsuchen", "fuer": ["Für alle", "Fürs Team", "Fürs Unternehmen", "Für mich privat"], "reg": "Alle Regionen", "zg": "Zielgruppe", "rg": "Region", "th": "Themen", "mehr": "Weitere Meldungen zeigen", "m1": "Meldung", "mn": "Meldungen", "neu": ", neueste zuerst", "leer": "Keine Meldung passt zu dieser Auswahl. Entferne einen Filter oder ändere den Suchbegriff.", "ein": "Einordnung:", "fur": "Für: ", "merken": "Merken", "quelle": "Quelle: ", "mt": "Meldungen vom ", "mta": "Meldungen aller Wochen", "aw": "Alle Wochen", "ag": "Was als Nächstes ansteht", "kurz": "Das Wichtigste für dich", "dl0": "Folge wird vorbereitet …", "dl1": "Öffne die Datei in der Musik-App oder Dateien-App. Dort läuft sie auch bei ausgeschaltetem Bildschirm.", "dl2": "Die Datei wurde nicht gespeichert. Tippe nochmals auf «Folge herunterladen».", "fuss": "Die Zusammenfassungen, Einordnungen und Podcasttexte hat Claude, eine KI, aus den verlinkten Quellen erstellt. Sie können Fehler enthalten. Vor wichtigen Entscheiden bitte die Originalquelle lesen. Das Archiv umfasst die fünf neuesten Wochen, Älteres wird gelöscht. Gemerkte Meldungen sind nur in diesem Browser markiert und verschwinden mit ihrer Woche."},
-"en": {"loc": "en-GB", "K": ["New possibilities", "Examples", "Politics and rules", "Security", "Labour market", "Children and education", "People and society", "Companies"], "Kn": ["All", "New", "Practice", "Politics", "Security", "Work", "Children", "People", "Business", "Saved"], "F": ["Team", "Company", "Personal"], "R": ["Switzerland", "Europe", "International"], "alle": "All", "gem": "Saved", "woche": "Week", "hell": "Light", "dunkel": "Dark", "design": "Design", "stand": "As of ", "lade": "Loading stories …", "fehler": "The stories could not be loaded. Please reload the page.", "laden": "Download episode", "abo": "Subscribe to podcast", "tempo": "Speed ", "kopie": "Copy text for NotebookLM", "lesen": "Read the episode in English", "pinfo": "Podcast for the week of {w}, {m} minutes. The audio is in German with an artificial voice; the full text is available below in English.", "urteil": {"Lesen": "Read", "Überfliegen": "Skim", "Hören reicht": "Listening is enough"}, "abook": "Address copied. ", "abot": "Paste it into your podcast app under “Add feed by URL” (audio in German): ", "kok": "Copied. Paste it into NotebookLM as a text source and create an audio overview there.", "knein": "Copying is not possible. Open “Read the episode in English” and select the text.", "q": "Search, e.g. school or AI Act", "ql": "Search stories", "fuer": ["For everyone", "For the team", "For the company", "For me personally"], "reg": "All regions", "zg": "Audience", "rg": "Region", "th": "Topics", "mehr": "Show more stories", "m1": "story", "mn": "stories", "neu": ", newest first", "leer": "No story matches this selection. Remove a filter or change the search term.", "ein": "In context:", "fur": "For: ", "merken": "Save", "quelle": "Source: ", "mt": "Stories from ", "mta": "Stories from all weeks", "aw": "All weeks", "ag": "What comes next", "kurz": "The essentials for you", "dl0": "Preparing the episode …", "dl1": "Open the file in your music or files app. It keeps playing there with the screen off.", "dl2": "The file was not saved. Tap “Download episode” again.", "fuss": "The summaries, context notes, podcast texts and translations were created by Claude, an AI, from the linked sources. They may contain errors. Please read the original source before making important decisions; many sources are in German. The archive covers the five most recent weeks, older content is deleted. Saved stories are only marked in this browser and disappear with their week."},
-"it": {"loc": "it-CH", "K": ["Nuove possibilità", "Esempi", "Politica e regole", "Sicurezza", "Mercato del lavoro", "Bambini e formazione", "Persone e società", "Aziende"], "Kn": ["Tutti", "Novità", "Pratica", "Politica", "Sicurezza", "Lavoro", "Bambini", "Persone", "Aziende", "Salvati"], "F": ["Team", "Azienda", "Privato"], "R": ["Svizzera", "Europa", "Internazionale"], "alle": "Tutti", "gem": "Salvati", "woche": "Settimana", "hell": "Chiaro", "dunkel": "Scuro", "design": "Aspetto", "stand": "Aggiornato al ", "lade": "Caricamento delle notizie …", "fehler": "Impossibile caricare le notizie. Ricarica la pagina.", "laden": "Scarica l'episodio", "abo": "Abbonati al podcast", "tempo": "Velocità ", "kopie": "Copia il testo per NotebookLM", "lesen": "Leggi l'episodio in italiano", "pinfo": "Podcast della settimana {w}, {m} minuti. L'audio è in tedesco con voce artificiale; il testo completo è disponibile qui sotto in italiano.", "urteil": {"Lesen": "Da leggere", "Überfliegen": "Lettura veloce", "Hören reicht": "Basta l'ascolto"}, "abook": "Indirizzo copiato. ", "abot": "Incollalo nella tua app di podcast alla voce «Aggiungi feed tramite URL» (audio in tedesco): ", "kok": "Copiato. Incollalo in NotebookLM come fonte di testo e crea lì una panoramica audio.", "knein": "Impossibile copiare. Apri «Leggi l'episodio in italiano» e seleziona il testo.", "q": "Cerca, p. es. scuola o AI Act", "ql": "Cerca tra le notizie", "fuer": ["Per tutti", "Per il team", "Per l'azienda", "Per me in privato"], "reg": "Tutte le regioni", "zg": "Pubblico", "rg": "Regione", "th": "Temi", "mehr": "Mostra altre notizie", "m1": "notizia", "mn": "notizie", "neu": ", dalla più recente", "leer": "Nessuna notizia corrisponde alla selezione. Togli un filtro o cambia il termine di ricerca.", "ein": "Contesto:", "fur": "Per: ", "merken": "Salva", "quelle": "Fonte: ", "mt": "Notizie ", "mta": "Notizie di tutte le settimane", "aw": "Tutte le settimane", "ag": "I prossimi appuntamenti", "kurz": "L'essenziale per te", "dl0": "Preparazione dell'episodio …", "dl1": "Apri il file nell'app Musica o File. Lì continua anche a schermo spento.", "dl2": "Il file non è stato salvato. Tocca di nuovo «Scarica l'episodio».", "fuss": "I riassunti, i commenti, i testi del podcast e le traduzioni sono stati creati da Claude, un'IA, a partire dalle fonti collegate. Possono contenere errori. Prima di decisioni importanti leggi la fonte originale; molte fonti sono in tedesco. L'archivio comprende le cinque settimane più recenti, i contenuti più vecchi vengono cancellati. Le notizie salvate sono segnate solo in questo browser e scompaiono con la loro settimana."}};
-const KEY=["neu", "praxis", "politik", "sicher", "arbeit", "kinder", "mensch", "firma"],FK=['team','firma','privat'],RK=['Schweiz','Europa','International'];
-let L='de';try{const w=[new URLSearchParams(location.search).get('lang'),localStorage.getItem('ki-sprache'),(navigator.language||'').slice(0,2)];L=w.find(x=>U[x])||'de'}catch{}
-let t=U[L];const kat=k=>t.K[KEY.indexOf(k)]||k,zg=f=>t.F[FK.indexOf(f)]||f,reg=r=>t.R[RK.indexOf(r)]||r;
-const dat=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString(t.loc,{day:'numeric',month:'long',year:'numeric'})};
+const K={neu:'Neue Möglichkeiten',praxis:'Beispiele',politik:'Politik und Regeln',sicher:'Sicherheit',arbeit:'Arbeitsmarkt',kinder:'Kinder und Bildung',mensch:'Mensch und Gesellschaft',firma:'Unternehmen'};
+const KN={'':'Alle',neu:'Neues',praxis:'Praxis',politik:'Politik',sicher:'Sicherheit',arbeit:'Arbeit',kinder:'Kinder',mensch:'Mensch',firma:'Firmen',gemerkt:'Gemerkt'};
+const F={team:'Team',firma:'Unternehmen',privat:'Privat'};
+const dat=d=>{const[y,m,t]=d.split('-').map(Number);return new Date(y,m-1,t).toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'})};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('ki-gemerkt'))||[]}catch{}
 let st={};try{st=JSON.parse(sessionStorage.getItem('ki-filter'))||{}}catch{}
 let cat=st.cat||'',n=12,items=[];
@@ -130,13 +127,13 @@ const draw=()=>{
   // Nur Themen zeigen, die in der gewählten Woche Meldungen haben
   const da=k=>!k||items.some(i=>k==='gemerkt'?saved.includes(i.id):i.k===k&&(!wo||i.w===wo));
   if(!da(cat))cat='';
-  const th=[['',t.alle],...KEY.map(k=>[k,kat(k)]),['gemerkt',t.gem]].filter(([k])=>da(k));
+  const th=[['','Alle'],...Object.entries(K),['gemerkt','Gemerkt']].filter(([k])=>da(k));
   $('cats').style.setProperty('--sp',th.length>5?Math.ceil(th.length/2):th.length);
-  $('cats').innerHTML=th.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}" aria-label="${l}, ${inCat(k).length}"><span class="kurzn">${t.Kn[['',...KEY,'gemerkt'].indexOf(k)]}</span><span class="lang">${l}</span><small>${inCat(k).length}</small></button>`).join('');
+  $('cats').innerHTML=th.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}" aria-label="${l}, ${inCat(k).length}"><span class="kurzn">${KN[k]}</span><span class="lang">${l}</span><small>${inCat(k).length}</small></button>`).join('');
   try{sessionStorage.setItem('ki-filter',JSON.stringify({cat,q:$('q').value,f,r}))}catch{}
   const hit=inCat(cat);
-  $('zahl').textContent=hit.length?`${hit.length} ${hit.length===1?t.m1:t.mn}${t.neu}`:t.leer;
-  $('list').innerHTML=hit.slice(0,n).map(i=>`<article><p class="meta">${esc(kat(i.k))}, ${esc(reg(i.r))}<br>${esc(dat(i.d))}</p><h3>${esc(i.t)}</h3><p>${esc(i.s)}</p><p class="ein"><b>${t.ein}</b> ${esc(i.e)}</p><p class="meta">${t.fur}${i.f.map(x=>esc(zg(x))).join(', ')}</p><div class="foot"><a href="${url(i.u)}" target="_blank" rel="noopener">${esc(i.q)}</a><button data-s="${esc(i.id)}" aria-pressed="${saved.includes(i.id)}">${saved.includes(i.id)?t.gem:t.merken}</button></div></article>`).join('');
+  $('zahl').textContent=hit.length?`${hit.length} ${hit.length===1?'Meldung':'Meldungen'}, neueste zuerst`:cat==='gemerkt'&&!saved.length?'Noch nichts gemerkt. Tippe bei einer Meldung auf «Merken».':'Keine Meldung passt zu dieser Auswahl. Entferne einen Filter oder ändere den Suchbegriff.';
+  $('list').innerHTML=hit.slice(0,n).map(i=>`<article><p class="meta">${esc(K[i.k]||i.k)}, ${esc(i.r)}<br>${esc(dat(i.d))}</p><h3>${esc(i.t)}</h3><p>${esc(i.s)}</p><p class="ein"><b>Einordnung:</b> ${esc(i.e)}</p><p class="meta">Für: ${i.f.map(x=>esc(F[x]||x)).join(', ')}</p><div class="foot"><a href="${url(i.u)}" target="_blank" rel="noopener">${esc(i.q)}</a><button data-s="${esc(i.id)}" aria-pressed="${saved.includes(i.id)}">${saved.includes(i.id)?'Gemerkt':'Merken'}</button></div></article>`).join('');
   $('more').hidden=hit.length<=n;
 };
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('cats').scrollLeft;cat=b.dataset.c;n=12;draw();$('cats').scrollLeft=x;$('cats').querySelector(`[data-c="${cat}"]`).focus({preventScroll:true})};
@@ -144,14 +141,13 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b
 $('more').onclick=()=>{n+=12;draw()};
 for(const i of['q','fuer','reg'])$(i).addEventListener('input',()=>{n=12;draw()});
 
-let F_=[],ep=null,spielt='';const au=$('audio'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const zeig=e=>{ep=e;$('ptitel').textContent=e.titel;$('pinfo').textContent=t.pinfo.replace('{w}',e.woche).replace('{m}',Math.round(e.dauer/60));
-  $('kap').innerHTML='';if(spielt!==e.audio){spielt=e.audio;au.src=e.audio;$('laden').href=e.audio;$('pmsg').textContent='';
+let F_=[],ep=null;const au=$('audio'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const zeig=e=>{ep=e;$('ptitel').textContent=e.titel;$('pinfo').textContent=`Podcast zur Woche vom ${e.woche}, ${Math.round(e.dauer/60)} Minuten, mit künstlicher Stimme`;
+  au.src=e.audio;$('laden').href=e.audio;$('pmsg').textContent='';
   let p=0;try{p=+localStorage.getItem('ki-pos-'+e.audio)||0}catch{}
   if(p>5&&p<e.dauer-10)au.addEventListener('loadedmetadata',()=>{if(au.currentTime<1)au.currentTime=p},{once:true});
-  }
-  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:e.titel,artist:'AI-Update',album:e.woche});
-  $('kap').innerHTML=e.kapitel.map((k,i)=>`<li><button data-i="${i}"><span>${mm(k.start)}</span>${esc(k.titel)}</button>${k.urteil&&k.link?`<a href="${url(k.link)}" target="_blank" rel="noopener">${esc(t.urteil[k.urteil]||k.urteil)}</a>`:''}</li>`).join('');
+  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:e.titel,artist:'AI-Update',album:'Woche vom '+e.woche});
+  $('kap').innerHTML=e.kapitel.map((k,i)=>`<li><button data-i="${i}"><span>${mm(k.start)}</span>${esc(k.titel)}</button>${k.urteil&&k.link?`<a href="${url(k.link)}" target="_blank" rel="noopener">${esc(k.urteil)}</a>`:''}</li>`).join('');
   $('ptext').innerHTML=e.kapitel.map(k=>`<h3>${esc(k.titel)}</h3>${k.text.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')};
 $('kap').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const t=ep.kapitel[b.dataset.i].start;
   const los=()=>{au.currentTime=t;au.play().catch(()=>{})};
@@ -161,17 +157,17 @@ if('mediaSession'in navigator)for(const[a,f]of[['play',()=>au.play()],['pause',(
 const merk=()=>{if(ep&&au.currentTime>0)try{localStorage.setItem('ki-pos-'+ep.audio,Math.floor(au.currentTime))}catch{}};
 au.addEventListener('pause',merk);document.addEventListener('visibilitychange',()=>{if(document.hidden)merk()});
 $('abo').onclick=async()=>{const u=new URL('feed.xml',location.href).href;let ok=true;try{await navigator.clipboard.writeText(u)}catch{ok=false}
-  $('pmsg').textContent=(ok?t.abook:'')+t.abot+u};
+  $('pmsg').textContent=(ok?'Adresse kopiert. ':'')+'Füge sie in deiner Podcast-App unter «Feed per URL hinzufügen» ein: '+u};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 au.ontimeupdate=()=>{const t=au.currentTime;let c=0;ep.kapitel.forEach((k,i)=>{if(t>=k.start-.2)c=i});[...$('kap').children].forEach((l,i)=>l.setAttribute('aria-current',i===c&&t>0))};
-const T=[1,1.25,1.5];let ti=0;const tz=()=>$('tempo').textContent=t.tempo+T[ti].toLocaleString(t.loc)+'×';$('tempo').onclick=()=>{ti=(ti+1)%3;au.playbackRate=au.defaultPlaybackRate=T[ti];tz()};
-$('kopie').onclick=async()=>{const x=`AI-Update: ${ep.titel}\n${t.woche}: ${ep.woche}\n\n`+ep.kapitel.map(k=>`${k.titel}\n${k.text.join('\n')}${k.link?`\n${t.quelle}${k.quelle}, ${k.link}`:''}`).join('\n\n');
-  try{await navigator.clipboard.writeText(x);$('pmsg').textContent=t.kok}catch{$('pmsg').textContent=t.knein}};
+const T=[1,1.25,1.5];let ti=0;$('tempo').onclick=()=>{ti=(ti+1)%3;au.playbackRate=au.defaultPlaybackRate=T[ti];$('tempo').textContent='Tempo '+String(T[ti]).replace('.',',')+'×'};
+$('kopie').onclick=async()=>{const x=`AI-Update: ${ep.titel}\nWoche: ${ep.woche}\n\n`+ep.kapitel.map(k=>`${k.titel}\n${k.text.join('\n')}${k.link?`\nQuelle: ${k.quelle}, ${k.link}`:''}`).join('\n\n');
+  try{await navigator.clipboard.writeText(x);$('pmsg').textContent='Kopiert. In NotebookLM als Textquelle einfügen und dort eine Audio-Übersicht erstellen.'}catch{$('pmsg').textContent='Kopieren nicht möglich. Öffne «Folge nachlesen» und markiere den Text.'}};
 const root=document.documentElement,nacht=matchMedia('(prefers-color-scheme:dark)');let wahl=null;try{wahl=localStorage.getItem('ki-design')}catch{}
-const design=()=>{if(wahl&&root.dataset.theme!==wahl)root.dataset.theme=wahl;const m0=root.dataset.theme||(nacht.matches?'dark':'light');
-  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===m0));
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=m0==='dark'?'#141517':'#e9eaec'};
-$('des').onclick=e=>{const t=e.target.dataset.t;if(!t)return;wahl=t;try{localStorage.setItem('ki-design',t)}catch{}design()};
+const design=()=>{if(wahl&&root.dataset.theme!==wahl)root.dataset.theme=wahl;const t=root.dataset.theme||(nacht.matches?'dark':'light');
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#141517':'#e9eaec'};
+document.querySelector('.thema').onclick=e=>{const t=e.target.dataset.t;if(!t)return;wahl=t;try{localStorage.setItem('ki-design',t)}catch{}design()};
 nacht.addEventListener('change',design);const mo=new MutationObserver(design);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});design();
 
 let D=null,wo='';
@@ -181,42 +177,22 @@ const woche=()=>{
   wo=w?w.id:'';n=12;$('woche').value=wo;
   const l=w&&w.lead,c=l&&l.chart,max=c?Math.max(...c.werte.map(x=>x.v)):1;
   document.querySelector('.lead').hidden=!l;$('lead').className='w'+(c?' two':'');
-  $('lead').innerHTML=l?`<div><h1>${esc(l.titel)}</h1><p>${esc(l.text)}</p>${l.hinweis?`<p class="n">${esc(l.hinweis)}</p>`:''}<p class="n">${t.quelle}<a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.quelle)}</a></p></div>`+(c?`<div class="ch"><h2>${esc(c.titel)}</h2>${c.werte.map(x=>`<div class="bar"><small>${esc(x.l)}</small><i style="width:${Math.max(18,x.v/max*100)}%">${esc(x.v)}</i></div>`).join('')}</div>`:''):'';
+  $('lead').innerHTML=l?`<div><h1>${esc(l.titel)}</h1><p>${esc(l.text)}</p>${l.hinweis?`<p class="n">${esc(l.hinweis)}</p>`:''}<p class="n">Quelle: <a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.quelle)}</a></p></div>`+(c?`<div class="ch"><h2>${esc(c.titel)}</h2>${c.werte.map(x=>`<div class="bar"><small>${esc(x.l)}</small><i style="width:${Math.max(18,x.v/max*100)}%">${esc(x.v)}</i></div>`).join('')}</div>`:''):'';
   const k=w?w.kurz:[];$('kurz').hidden=!k.length;
   $('kurz').innerHTML=k.map(x=>`<div><small>${esc(x.fuer)}</small><h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p></div>`).join('');
-  $('mt').textContent=w?t.mt+w.woche:t.mta;
+  $('mt').textContent=w?'Meldungen vom '+w.woche:'Meldungen aller Wochen';
   const f=F_.find(x=>x.datum===wo);$('pod').hidden=!f;
-  if(!f){merk();au.pause()}else if(f!==ep){if(ep&&ep.audio!==f.audio)merk();zeig(f)}
+  if(!f){merk();au.pause()}else if(f!==ep){merk();zeig(f)}
   draw()};
 $('woche').onchange=e=>{location.hash=e.target.value?'woche-'+e.target.value:'alle-wochen'};
 addEventListener('hashchange',()=>{if(D){woche();scrollTo(0,0)}});
-// Übersetzungen liegen in en.json und it.json. Fehlt dort ein Text, erscheint er auf Deutsch.
-let roh=null;const uebers={de:{}};
-const mische=()=>{
-  const x=uebers[L]||{},[d,p]=roh,xi=x.items||{},xw=x.wochen||{},xf=x.folgen||{};
-  items=d.items.map(i=>{const y=xi[i.id];return y?{...i,t:y[0],s:y[1],e:y[2]}:i}).sort((a,b)=>b.d.localeCompare(a.d));
-  D={...d,agenda:x.agenda&&x.agenda.length===d.agenda.length?x.agenda:d.agenda,wochen:d.wochen.map(w=>{const y=xw[w.id];if(!y)return w;let l=w.lead;
-    if(l&&typeof y.lead==='string'&&xi[y.lead]){const z=xi[y.lead];l={...l,titel:z[0],text:z[1],hinweis:z[2]}}
-    else if(l&&y.lead)l={...l,...y.lead,chart:l.chart&&{titel:y.lead.chart?.titel||l.chart.titel,werte:l.chart.werte.map((v,j)=>({...v,l:y.lead.chart?.werte?.[j]||v.l}))}};
-    return{...w,woche:y.woche||w.woche,lead:l,kurz:w.kurz.map((k,j)=>y.kurz?.[j]||k)}})};
-  F_=p.folgen.map(f=>{const y=xf[f.datum];return y?{...f,titel:y.titel,woche:y.woche,kapitel:f.kapitel.map((k,j)=>({...k,...y.kapitel[j]}))}:f});
-};
-const texte=()=>{t=U[L];root.lang=L==='de'?'de-CH':L;
-  const s=(i,x)=>$(i).textContent=x;
-  s('wl',t.woche);s('laden',t.laden);if($('abo'))s('abo',t.abo);s('kopie',t.kopie);s('nl',t.lesen);s('agt',t.ag);s('fuss',t.fuss);s('more',t.mehr);s('pmsg','');tz();
-  $('q').placeholder=t.q;$('q').setAttribute('aria-label',t.ql);$('kurz').setAttribute('aria-label',t.kurz);$('cats').setAttribute('aria-label',t.th);$('fuer').setAttribute('aria-label',t.zg);$('reg').setAttribute('aria-label',t.rg);$('des').setAttribute('aria-label',t.design);
-  [...$('fuer').options].forEach((o,i)=>o.textContent=t.fuer[i]);[...$('reg').options].forEach((o,i)=>o.textContent=i?t.R[i-1]:t.reg);
-  $('des').children[0].textContent=t.hell;$('des').children[1].textContent=t.dunkel;
-  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))};
-const zeichne=()=>{mische();
-  $('stand').textContent=t.stand+dat(D.stand);
-  $('woche').innerHTML=D.wochen.map(w=>`<option value="${esc(w.id)}">${esc(w.woche)}</option>`).join('')+`<option value="">${t.aw}</option>`;
-  $('agenda').innerHTML=D.agenda.map(x=>`<div><dt>${esc(x.wann)}</dt><dd>${esc(x.was)}</dd></div>`).join('');
-  woche()};
-const sprache=async()=>{const z=L;texte();if(!uebers[z])try{uebers[z]=await holen(z+'.json')}catch{}if(z===L&&roh)zeichne()};
-$('spr').onclick=e=>{const l=e.target.dataset.l;if(!l||l===L)return;L=l;try{localStorage.setItem('ki-sprache',l)}catch{}sprache()};
-texte();$('stand').textContent=t.lade;
-Promise.all([holen('news.json'),holen('podcast.json').catch(()=>({folgen:[]}))]).then(x=>{roh=x;return sprache()}).catch(()=>{$('stand').textContent=t.fehler});
+Promise.all([holen('news.json'),holen('podcast.json').catch(()=>({folgen:[]}))]).then(([d,p])=>{
+  D=d;F_=p.folgen;items=d.items.sort((a,b)=>b.d.localeCompare(a.d));
+  $('stand').textContent='Stand: '+dat(d.stand);
+  $('woche').innerHTML=d.wochen.map(w=>`<option value="${esc(w.id)}">${esc(w.woche)}</option>`).join('')+'<option value="">Alle Wochen</option>';
+  $('agenda').innerHTML=d.agenda.map(x=>`<div><dt>${esc(x.wann)}</dt><dd>${esc(x.was)}</dd></div>`).join('');
+  woche();
+}).catch(()=>{$('stand').textContent='Die Meldungen konnten nicht geladen werden. Bitte die Seite neu laden.'});
 }
 </script>
 </body></html>

@@ -15,22 +15,6 @@ assert len({i["id"] for i in N["items"]}) == len(N["items"]), "Meldung doppelt"
 for i in N["items"]:
     assert i["w"] in ids and i["k"] in K and i["u"].startswith("https://") and set(i["f"]) <= {"team", "firma", "privat"}, i["id"]
 for a in audio: assert os.path.exists(a), a
-# Übersetzungen: Altes entfernen, Vollständigkeit prüfen
-for sp in ("en", "it"):
-    X = json.load(open(sp + ".json"))
-    X["wochen"] = {k: v for k, v in X["wochen"].items() if k in ids}
-    X["items"] = {k: v for k, v in X["items"].items() if k in {i["id"] for i in N["items"]}}
-    X["folgen"] = {k: v for k, v in X["folgen"].items() if k in {f["datum"] for f in P["folgen"]}}
-    fehlt = [i["id"] for i in N["items"] if len(X["items"].get(i["id"], [])) != 3] + [w for w in ids if w not in X["wochen"]]
-    for w in N["wochen"]:
-        y = X["wochen"].get(w["id"], {})
-        if (w["lead"] and not y.get("lead")) or len(y.get("kurz", [])) != len(w["kurz"]): fehlt.append("Woche " + w["id"])
-    for f in P["folgen"]:
-        k = X["folgen"].get(f["datum"], {}).get("kapitel", [])
-        if [len(a["text"]) for a in k] != [len(a["text"]) for a in f["kapitel"]]: fehlt.append("Folge " + f["datum"])
-    if len(X["agenda"]) != len(N["agenda"]): fehlt.append("agenda")
-    assert not fehlt, f"{sp}.json unvollständig: {fehlt}"
-    json.dump(X, open(sp + ".json", "w"), ensure_ascii=False, indent=1)
 assert "ß" not in json.dumps([N, P], ensure_ascii=False), "ß gefunden"
 teile = []
 for k, v in N.items():
